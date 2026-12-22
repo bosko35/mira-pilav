@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<title>Mira Pilav dijital teklif</title>
+<meta name="claude:search" content="Mira Pilav için hazırlanmış animasyonlu teklif sunumu. Pirinç tanelerinden oluşan logo, kaydırılabilir web sitesi ön gösterimi, örnek Instagram video sahneleri, reklam ve Google çalışması, fiyat hesaplayıcı. Kırmızı ve tereyağı sarısı tam ekran slaytlar. Fiyat teklifi, sunum, proposal deck.">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Figtree:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light;--red:#b3211b;--deep:#7d120f;--butter:#ffd35c;--rice:#fffaf0;--ink:#2b0f0b}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-snap-type:y proximity}
+body{margin:0;background:var(--red);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.num{font-family:"Baloo 2",Figtree,system-ui,sans-serif;font-weight:800;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4.6vw,52px)}h3{font-size:23px}
+p{margin:0;max-width:62ch}ul{margin:0;padding:0;list-style:none}
+section{min-height:100vh;min-height:100svh;scroll-snap-align:start;padding:clamp(36px,6vh,72px) max(5vw,18px) 104px;display:grid;align-items:center;position:relative;overflow:hidden}
+.in{width:100%;max-width:1160px;margin:auto;display:grid;gap:clamp(24px,4vw,64px)}
+.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}
+.txt{display:grid;gap:18px;justify-items:start}
+.red{background:var(--red);color:var(--rice)}.but{background:var(--butter)}.ric{background:var(--rice)}.dp{background:var(--deep);color:var(--rice)}
+.note{font-size:14px;opacity:.85}
+.price{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
+.num{font-size:clamp(38px,5vw,58px);white-space:nowrap}.price s{font-size:24px;opacity:.75;white-space:nowrap}
+.list li{padding:9px 0;border-top:1px solid color-mix(in srgb,currentColor 25%,transparent)}
+.list{width:100%}
+
+#hero{padding:0;display:block}
+#hero canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
+#hero .cap{position:absolute;left:max(5vw,18px);right:max(5vw,18px);bottom:112px;display:grid;gap:10px;pointer-events:none}
+#hero h1{font-size:clamp(32px,4.6vw,52px)}
+
+.phone{width:min(300px,78vw,33vh);aspect-ratio:9/18.5;border-radius:40px;background:#170605;padding:9px;margin:auto;box-shadow:16px 18px 0 rgba(60,15,5,.22)}
+.scr{position:relative;width:100%;height:100%;border-radius:32px;overflow:hidden;background:var(--red);color:var(--rice)}
+.scr canvas,.scr>svg{position:absolute;inset:0;width:100%;height:100%}
+.bar{position:absolute;inset:0 0 auto;display:flex;justify-content:space-between;padding:15px 20px;font-weight:700;font-size:14px}
+.menu{position:absolute;inset:auto 0 0;background:var(--rice);color:var(--ink);border-radius:22px 22px 0 0;padding:15px 18px 18px;transform:translateY(100%)}
+.menu li{padding:7px 0;border-top:1px solid #ead9c0;font-size:15px}.menu b{font:800 19px "Baloo 2",sans-serif}
+.menu span{display:block;background:var(--red);color:#fff;text-align:center;border-radius:12px;padding:9px;font-weight:700;font-size:15px;margin-top:6px}
+.scrub{width:100%;display:grid;gap:6px;font-weight:700}
+input[type=range]{width:100%;height:44px;accent-color:var(--red);margin:0;cursor:pointer}
+
+.reels{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.reel{margin:0;display:grid;gap:10px;font-size:15px}
+.reel div{border-radius:22px;overflow:hidden;aspect-ratio:9/16;background:#35100d}
+.reel svg{display:block;width:100%;height:100%}
+.fall{animation:fall linear infinite}@keyframes fall{from{transform:translateY(-60px)}to{transform:translateY(560px)}}
+.sway{animation:sway 4s ease-in-out infinite alternate;transform-origin:206px 60px}@keyframes sway{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+.climb{animation:climb 6s ease-in-out infinite alternate}@keyframes climb{to{transform:translate(34px,-62px)}}
+.steam{animation:steam 3.6s ease-out infinite}@keyframes steam{0%{opacity:0;transform:translateY(14px)}40%{opacity:.7}100%{opacity:0;transform:translateY(-34px)}}
+
+.ads{display:grid;gap:18px}
+.serp,.ad{background:#fff;color:#1d1d1f;border-radius:18px;border:1px solid #e6d8c2;padding:18px}
+.q{border:1px solid #d5d5d5;border-radius:24px;padding:9px 18px;margin-bottom:14px;font-size:16px}
+.serp strong{color:#1a3fae;font-size:19px;display:block;font-weight:500}
+.ad{padding:0;overflow:hidden}.ad>div{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 18px;font-size:15px}.ad svg{display:block;width:100%;height:190px;background:var(--red)}
+.btn{background:var(--red);color:#fff;padding:7px 14px;border-radius:10px;font-weight:700}
+
+.rows{display:grid}
+.rows>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 20px;align-items:center;padding:15px 0;border-top:1px solid rgba(255,250,240,.3)}
+.rows .num{font-size:clamp(26px,3.2vw,38px);text-align:right}.rows small{font:500 15px Figtree,sans-serif;opacity:.9}.rows s{font-size:18px;opacity:.75;margin-right:8px}
+.calc{background:var(--butter);color:var(--ink);border-radius:26px;padding:clamp(20px,3vw,34px);display:grid;gap:18px}
+fieldset{border:0;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}legend{padding:0 0 10px;font-weight:700}
+.opt{position:relative}.opt input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
+.opt span{display:grid;place-items:center;min-height:48px;border-radius:14px;border:2px solid var(--ink);font-weight:700}
+.opt input:checked+span{background:var(--ink);color:var(--butter)}.opt input:focus-visible+span{outline:3px solid var(--red);outline-offset:3px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+.steps li{border-top:6px solid var(--red);padding:16px 18px 0 0;display:grid;gap:6px;align-content:start}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,56px)}
+
+nav{position:fixed;z-index:5;left:50%;bottom:18px;transform:translateX(-50%);display:flex;align-items:center;gap:4px;background:var(--ink);color:var(--rice);border-radius:30px;padding:5px;white-space:nowrap}
+nav button{font:700 15px Figtree,sans-serif;color:inherit;background:none;border:0;min-height:44px;min-width:44px;padding:0 14px;border-radius:24px;cursor:pointer}
+nav button:hover{background:#51231b}nav #play{background:var(--butter);color:var(--ink)}nav span{font-size:14px;min-width:42px;text-align:center}
+:focus-visible{outline:3px solid var(--butter);outline-offset:2px}
+@media(max-width:760px){.two,.cols{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:1fr 1fr;row-gap:24px}html{scroll-snap-type:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important}.steam{opacity:.5}}
+</style></head><body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="plate" viewBox="0 0 320 190"><ellipse cx="160" cy="150" rx="140" ry="30" fill="#5e0c0a"/><ellipse cx="160" cy="138" rx="138" ry="32" fill="#fff"/><ellipse cx="160" cy="134" rx="108" ry="22" fill="#ead9c0"/><path d="M62 134C66 66 116 34 162 34s94 34 97 100c-44 18-152 18-197 0Z" fill="#fff6dc"/><path d="M162 34c46 0 94 34 97 100-22 9-60 13-99 13 44-28 40-84 2-113Z" fill="#f3dca6"/><g fill="#d99a2b"><circle cx="120" cy="86" r="9"/><circle cx="172" cy="66" r="9"/><circle cx="206" cy="104" r="9"/><circle cx="142" cy="118" r="9"/><circle cx="94" cy="118" r="8"/></g><g fill="#fff"><ellipse cx="146" cy="58" rx="8" ry="3" transform="rotate(-24 146 58)"/><ellipse cx="104" cy="102" rx="8" ry="3" transform="rotate(30 104 102)"/><ellipse cx="180" cy="98" rx="8" ry="3" transform="rotate(-40 180 98)"/><ellipse cx="224" cy="124" rx="8" ry="3" transform="rotate(18 224 124)"/></g></symbol>
+</defs></svg>
+
+<section id="hero" class="red"><canvas id="logo" role="img" aria-label="Pirinç tanelerinden oluşan Mira Pilav yazısı"></canvas>
+<div class="cap"><h1>Mira Pilav’ı dijitalde büyütme teklifi</h1><p>Web sitesi, Instagram videoları, Meta reklamları ve Google çalışması. Parmağınızı ya da farenizi tanelerin üzerinde gezdirin.</p></div></section>
+
+<section id="site" class="but"><div class="in two">
+<div class="txt"><h2>Siteniz bir pirinç tanesiyle açılır</h2>
+<p>Taneler düşer, logonuzu yazar, sonra tabağa dökülüp dumanı tüten bir pilava dönüşür. Menü tam o anda açılır.</p>
+<div class="price"><s>15.000 TL</s><span class="num">8.000 TL</span><span>tek seferlik</span></div>
+<ul class="list"><li>Hareketli pirinç animasyonu ekstra olarak bu fiyata dahil</li><li>Menü, hikâyeniz, konum ve çalışma saatleri</li><li>Tek dokunuşla arama, WhatsApp ve yol tarifi</li><li>Telefonda ve bilgisayarda uyumlu</li></ul>
+</div>
+<div><div class="phone"><div class="scr"><canvas id="demo" role="img" aria-label="Web sitesi ön gösterimi: pirinçler logoyu, ardından bir tabak pilavı oluşturuyor"></canvas><div class="bar"><span>Mira Pilav</span><span>Menü</span></div><div class="menu" id="menu"><b>Menü</b><ul><li>Nohutlu pilav</li><li>Tavuklu pilav</li><li>Ayran</li></ul><span>WhatsApp’tan yazın</span></div></div></div>
+<label class="scrub" style="max-width:300px;margin:24px auto 0;text-align:center" for="scrub">Kaydırarak deneyin<input id="scrub" type="range" min="0" max="1000" value="0"></label>
+<p class="note" style="text-align:center;margin:4px auto 0">Ön gösterimdir. Menü örnektir, tasarım logonuza göre şekillenir.</p></div>
+</div></section>
+
+<section id="video" class="dp"><div class="in two">
+<div class="txt"><h2>Kaydırmayı durduran Instagram videoları</h2>
+<p>Yapay zeka ile gerçekte çekilmesi zor sahneler kuruyoruz: şehre yağan pirinçler, pilav dağına tırmanan minik aşçılar.</p>
+<div class="price"><span class="num">3.000 TL</span><span>video başına</span></div>
+<ul class="list"><li>Ayda en fazla 2 video</li><li>Fikir, senaryo, üretim, kurgu ve müzik</li><li>Instagram Reels için dikey format</li><li>Yayından önce onayınıza sunulur</li></ul>
+<p class="note">Yandaki sahneler fikri anlatan çizimlerdir, teslim edilecek videolar yapay zeka ile üretilir.</p></div>
+<div class="reels">
+<figure class="reel"><div><svg viewBox="0 0 270 480" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Şehre pirinç yağan sahne"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#e2542c"/><stop offset="1" stop-color="#ffc65a"/></linearGradient></defs><rect width="270" height="480" fill="url(#sky)"/><circle cx="196" cy="190" r="46" fill="#ffe9ae"/><path d="M0 330h30v-46h34v30h28v-64h30v50h36v-30h30v44h32v-60h28v40h22v190H0Z" fill="#cf4a2a"/><path d="M0 390h22l6-20h20l6 20h30c0-34 24-54 52-54s52 20 52 54h20v-96l7-20 7 20v96h48v90H0Z" fill="#7d1c14"/><path d="M136 336v-18" stroke="#7d1c14" stroke-width="4"/><g id="rain"></g><use href="#plate" x="15" y="350" width="240" height="142"/></svg></div><figcaption>Şehre pirinç yağıyor</figcaption></figure>
+<figure class="reel"><div><svg viewBox="0 0 270 480" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Pilav dağına tırmanan minik aşçılar"><rect width="270" height="480" fill="#ffd35c"/><path d="M0 300c60-50 100-20 140-44s90-20 130 10v214H0Z" fill="#f7b93e"/><ellipse cx="135" cy="430" rx="150" ry="34" fill="#c98a1d"/><ellipse cx="135" cy="418" rx="146" ry="34" fill="#fff"/><path d="M14 412C40 290 86 196 140 196s92 96 116 216c-60 24-180 24-242 0Z" fill="#fff8e4"/><path d="M140 196c54 0 92 96 116 216-32 13-80 18-128 18 74-66 66-176 12-234Z" fill="#f2dba4"/><g fill="#d99a2b"><circle cx="70" cy="382" r="13"/><circle cx="150" cy="300" r="13"/><circle cx="196" cy="372" r="13"/><circle cx="124" cy="396" r="13"/></g><g stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none"><path class="steam" d="M120 176c-12-16 12-26 0-44"/><path class="steam" style="animation-delay:1.2s" d="M152 176c-12-16 12-26 0-44"/></g><g class="sway"><path d="M206 60v112" stroke="#2b0f0b" stroke-width="3"/><circle cx="206" cy="184" r="14" fill="#d99a2b"/></g><path d="M250 410V56h-60" stroke="#b3211b" stroke-width="9" fill="none"/><g class="climb"><g id="chef" transform="translate(56 316)"><rect x="-8" y="0" width="16" height="22" rx="5" fill="#b3211b"/><circle cy="-7" r="8" fill="#e6ae83"/><path d="M-9-11c-5-13 6-15 9-12 3-4 15 0 9 12Z" fill="#fff" stroke="#2b0f0b"/><path d="M-4 22v9M4 22v9M8 5l10-7" stroke="#2b0f0b" stroke-width="4" stroke-linecap="round"/></g></g></svg></div><figcaption>Minik aşçılar pilav dağında</figcaption></figure>
+</div></div></section>
+
+<section id="reklam" class="ric"><div class="in two">
+<div class="txt"><h2>Semtinizde pilav arayan önce sizi görsün</h2>
+<p>Google’da semtinizdeki aramalarda en üstte çıkmanız için çalışıyor, Instagram ve Facebook reklamlarınızı yönetiyoruz.</p>
+<div class="price"><span class="num">2.000 TL</span><span>aylık yönetim ücreti</span></div>
+<ul class="list"><li><b>Meta yönetimi:</b> reklam kurulumu, çevrenizdeki kişilere hedefleme ve düzenli takip</li><li><b>Google SEO:</b> semtinize özel arama kelimeleri, sayfa metinleri ve teknik ayarlar</li><li><b>Her ay 2 fotoğraf:</b> reklam ve paylaşımlar için üretiyoruz</li><li><b>Reklam ücreti sizden:</b> Meta’ya ödenecek tutarı siz belirler, kendi kartınızdan ödersiniz</li></ul>
+<p class="note">Google sıralaması zamanla yükselir, kesin bir sıra garanti edilemez.</p></div>
+<div class="ads"><div class="serp"><div class="q">yakınımdaki pilavcı</div><strong>Mira Pilav | Menü, konum ve sipariş</strong><p style="font-size:15px">Menüyü inceleyin, yol tarifi alın ya da WhatsApp’tan yazın.</p></div>
+<div class="ad"><div><b>Mira Pilav</b><span>Sponsorlu</span></div><svg viewBox="0 0 320 190" role="img" aria-label="Örnek pilav reklam görseli"><g stroke="#fffaf0" stroke-width="4" stroke-linecap="round" fill="none"><path class="steam" d="M146 32c-8-10 8-16 0-28"/><path class="steam" style="animation-delay:1s" d="M174 32c-8-10 8-16 0-28"/></g><use href="#plate" width="320" height="190"/></svg><div><span>Bugün canınız pilav mı çekti?</span><span class="btn">Yol tarifi</span></div></div>
+<p class="note">Örnek görünümdür.</p></div>
+</div></section>
+
+<section id="fiyat" class="red"><div class="in two">
+<div class="txt" style="gap:22px"><h2>Fiyatlar</h2><div class="rows" style="width:100%">
+<div><div><h3>Web sitesi</h3><small>Tek seferlik, hareketli animasyon dahil</small></div><div class="num"><s>15.000</s>8.000 TL</div></div>
+<div><div><h3>Domain ve hosting</h3><small>Yıllık</small></div><div class="num">2.000 TL</div></div>
+<div><div><h3>Meta yönetimi ve Google SEO</h3><small>Aylık, 2 fotoğraf dahil</small></div><div class="num">2.000 TL</div></div>
+<div><div><h3>Yapay zeka videosu</h3><small>Video başına, ayda en fazla 2</small></div><div class="num">3.000 TL</div></div></div>
+<p class="note">Fiyatlara KDV dahil değildir. Meta reklam ücreti sizin tarafınızdan ayrıca ödenir.</p></div>
+<div class="calc"><fieldset><legend>Ayda kaç video istersiniz?</legend>
+<label class="opt"><input type="radio" name="v" id="v0" value="0"><span>Yok</span></label><label class="opt"><input type="radio" name="v" id="v1" value="1"><span>1 video</span></label><label class="opt"><input type="radio" name="v" id="v2" value="2" checked><span>2 video</span></label></fieldset>
+<div aria-live="polite" style="display:grid;gap:18px"><div>Aylık toplam<div class="num" id="ay">8.000 TL</div></div><div>İlk ay toplamı<div class="num" id="ilk">18.000 TL</div><small>Web sitesi, ilk yılın domain ve hosting ücreti ile ilk ayın hizmeti</small></div></div></div>
+</div></section>
+
+<section id="basla" class="but"><div class="in"><h2>4 haftada yayındayız</h2>
+<ul class="steps"><li><h3>1. hafta</h3>Domain, hosting ve tasarım taslağı</li><li><h3>2. hafta</h3>Tasarım onayı ve pirinç animasyonu</li><li><h3>3. hafta</h3>Menü girişi ve ilk video</li><li><h3>4. hafta</h3>Test, yayın ve reklamların başlaması</li></ul>
+<div class="cols"><div><h3>Sizden istediklerimiz</h3><ul class="list" style="margin-top:12px"><li>Logo ve güncel menü</li><li>Varsa ürün fotoğrafları</li><li>Instagram ve Facebook hesap erişimi</li></ul></div>
+<div><h3>Başlamak için</h3><p style="margin-top:12px">Ayda kaç video istediğinizi söyleyin, gerisini biz planlayalım. Süre, onayınız ve içerikler bize ulaştığında başlar.</p></div></div></div></section>
+
+<nav aria-label="Sunum"><button id="prev" aria-label="Önceki slayt">↑</button><span id="pos">1 / 6</span><button id="next" aria-label="Sonraki slayt">↓</button><button id="play">Sunumu izle</button></nav>
+
+<script>{
+const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ease=t=>1-(1-t)**3,io=t=>t*t*(3-2*t);
+const R=Math.random,cols=['#fffaf0','#fff1cf','#f7dfa8'];
+// Pirinç motoru: her tanenin üç durağı var (gökyüzü, logo, tabak); p 0-1 arası ilerler
+function rice(cv,lines,n,plate){
+  const c=cv.getContext('2d');let W,H,g=[],k=1;const ptr={x:-999,y:-999};
+  function build(){
+    W=cv.clientWidth;H=cv.clientHeight;if(!W||!H)return;
+    k=Math.min(devicePixelRatio||1,2);cv.width=W*k;cv.height=H*k;
+    const o=document.createElement('canvas');o.width=W;o.height=H;const q=o.getContext('2d',{willReadFrequently:true});
+    const L=lines(W,H);let fs=300;q.font=`800 ${fs}px "Baloo 2",sans-serif`;
+    fs=Math.min(H*(plate?.2:.36),fs*W*.88/Math.max(...L.map(t=>q.measureText(t).width)));
+    q.font=`800 ${fs}px "Baloo 2",sans-serif`;q.textAlign='center';q.textBaseline='middle';
+    const mid=H*(plate?.36:.36);L.forEach((t,i)=>q.fillText(t,W/2,mid+(i-(L.length-1)/2)*fs*.86));
+    const d=q.getImageData(0,0,W,H).data,pts=[];
+    for(let y=0;y<H;y+=2)for(let x=0;x<W;x+=2)if(d[(y*W+x)*4+3]>128)pts.push([x,y]);
+    const s=cl(fs/24,2.8,8);g=[];
+    for(let i=0;i<n;i++){const t=pts[Math.floor(R()*pts.length)]||[W/2,H/2],u=R()*2-1,v=Math.sqrt(R());
+      g.push({sx:i?R()*W:W/2,sy:-20-R()*H*.5,lx:t[0]+R()*2-1,ly:t[1]+R()*2-1,px:W/2+u*W*.35,py:H*.54-v*Math.sqrt(1-u*u)*H*.17+(1-u*u)*H*.012,a:R()*6.3,b:R()*6.3,r:R()*3.1,d:i?.12+R()*.5:0,e:R(),s:s*(.8+R()*.4),c:cols[i%3],ox:0,oy:0})}
+  }
+  function draw(p,time){
+    if(!g.length)return;c.setTransform(k,0,0,k,0,0);c.clearRect(0,0,W,H);
+    const A=cl(p/.4),B=cl((p-.5)/.32);
+    if(plate&&B>0){c.globalAlpha=cl(B*3);for(const[y,rx,ry,f]of[[.565,.45,.036,'#6b0e0b'],[.55,.44,.036,'#fff'],[.545,.35,.024,'#ead9c0']]){c.fillStyle=f;c.beginPath();c.ellipse(W/2,H*y,W*rx,H*ry,0,0,7);c.fill()}c.globalAlpha=1}
+    for(const o of g){
+      const t=ease(cl((A-o.d)/.38)),w=cl((B-o.e*.45)/.55),m=io(w);
+      let x=o.sx+(o.lx-o.sx)*t,y=o.sy+(o.ly-o.sy)*t,a=o.a+(1-t)*5;
+      if(w>0){x=o.lx+(o.px-o.lx)*m+Math.sin(w*3.14)*(o.e-.5)*W*.5;y=o.ly+(o.py-o.ly)*w*w;a+=m*(o.b+4)}
+      else if(t===1&&!calm)y+=Math.sin(time/900+o.r*2)*.7;
+      const dx=x+o.ox-ptr.x,dy=y+o.oy-ptr.y,D=Math.hypot(dx,dy);if(D<70&&D>0){o.ox+=dx/D*(70-D)*.22;o.oy+=dy/D*(70-D)*.22}o.ox*=.92;o.oy*=.92;
+      const cs=Math.cos(a)*k,sn=Math.sin(a)*k;c.setTransform(cs,sn,-sn,cs,(x+o.ox)*k,(y+o.oy)*k);
+      c.fillStyle=o.c;c.beginPath();c.ellipse(0,0,o.s,o.s*.36,0,0,6.3);c.fill();
+    }
+    c.setTransform(k,0,0,k,0,0);
+    if(plate&&B>=.95){c.strokeStyle='#fffaf0';c.lineWidth=4;c.lineCap='round';for(let i=0;i<3;i++){const f=calm?.5:((time/2600+i/3)%1);c.globalAlpha=Math.sin(f*3.14)*.6*cl((p-.8)/.08);c.beginPath();for(let j=0;j<=12;j++){const x=W/2+(i-1)*W*.13+Math.sin(j/2.2+f*4)*6,y=H*(.35-f*.06)-j*5;j?c.lineTo(x,y):c.moveTo(x,y)}c.stroke()}c.globalAlpha=1}
+  }
+  cv.addEventListener('pointermove',e=>{const b=cv.getBoundingClientRect();ptr.x=e.clientX-b.left;ptr.y=e.clientY-b.top});
+  for(const e of['pointerleave','pointerup','pointercancel'])cv.addEventListener(e,()=>ptr.x=-999);
+  build();const ro=new ResizeObserver(()=>{if(cv.clientWidth!==W||Math.abs(cv.clientHeight-H)>90)build()});ro.observe(cv);
+  return{draw,build};
+}
+const hero=rice($('logo'),(w,h)=>w>h?['Mira Pilav']:['Mira','Pilav'],innerWidth<700?2000:3000,false);
+const demo=rice($('demo'),()=>['Mira','Pilav'],850,true);
+document.fonts.load('800 100px "Baloo 2"','Mira Pilav').then(()=>{hero.build();demo.build()}).catch(()=>{});
+
+const secs=[...document.querySelectorAll('section')],vis=new Set;let cur=0,hand=calm,t0=performance.now(),d0=0;
+const see=new IntersectionObserver(es=>es.forEach(e=>{e.isIntersecting?vis.add(e.target.id):vis.delete(e.target.id);if(e.target.id==='site'&&!e.isIntersecting)d0=0}),{threshold:.12});
+secs.forEach(s=>see.observe(s));
+if(calm)$('scrub').value=1000;
+$('scrub').addEventListener('input',()=>hand=true);
+function frame(now){
+  if(vis.has('hero'))hero.draw(calm?.45:cl((now-t0)/9000,0,.45),now);
+  if(vis.has('site')){
+    if(!hand){d0=d0||now;$('scrub').value=cl(((now-d0)%15000)/11000)*1000}
+    const p=$('scrub').value/1000;demo.draw(p,now);$('menu').style.transform=`translateY(${(1-io(cl((p-.86)/.12)))*100}%)`}
+  requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+
+$('rain').innerHTML=Array.from({length:46},(_,i)=>`<g class="fall" style="animation-duration:${2.4+R()*2.6}s;animation-delay:-${R()*5}s"><ellipse cx="${(i*61)%270}" cy="${calm?(i*97)%400:0}" rx="${5+i%4}" ry="2.4" fill="#fffaf0" transform="rotate(${50+(i*37)%70} ${(i*61)%270} ${calm?(i*97)%400:0})"/></g>`).join('');
+
+const tl=n=>n.toLocaleString('tr-TR')+' TL';
+document.querySelectorAll('[name=v]').forEach(r=>r.addEventListener('change',()=>{const m=2000+3000*r.value;$('ay').textContent=tl(m);$('ilk').textContent=tl(m+8000+2000)}));
+
+let timer=0;
+function where(){const y=innerHeight*.45;cur=Math.max(0,secs.findLastIndex(s=>s.getBoundingClientRect().top<=y));$('pos').textContent=`${cur+1} / ${secs.length}`}
+function go(i){secs[cl(i,0,secs.length-1)].scrollIntoView({behavior:calm?'auto':'smooth'})}
+function step(d){const b=secs[cur].getBoundingClientRect(),left=d>0?b.bottom-innerHeight:-b.top;if(left>60)scrollBy({top:d*Math.min(left,innerHeight*.8),behavior:calm?'auto':'smooth'});else go(cur+d)}
+function stop(){clearInterval(timer);timer=0;$('play').textContent='Sunumu izle'}
+addEventListener('scroll',where,{passive:true});where();
+$('prev').onclick=()=>{stop();step(-1)};$('next').onclick=()=>{stop();step(1)};
+$('play').onclick=()=>{if(timer)return stop();$('play').textContent='Durdur';hand=calm;const end=()=>scrollY+innerHeight>=document.documentElement.scrollHeight-60;if(end())go(0);else step(1);timer=setInterval(()=>{if(end())return stop();step(1)},innerWidth<760?8000:13000)};
+for(const e of['wheel','touchmove'])addEventListener(e,()=>timer&&stop(),{passive:true});
+addEventListener('keydown',e=>{if(e.target.matches('input'))return;const d={ArrowDown:1,ArrowRight:1,PageDown:1,ArrowUp:-1,ArrowLeft:-1,PageUp:-1}[e.key];if(d){e.preventDefault();stop();step(d)}});
+}</script></body></html>
