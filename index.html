@@ -96,7 +96,7 @@ nav button:hover{background:#51231b}nav #play{background:var(--butter);color:var
 <section id="video" class="dp"><div class="in two">
 <div class="txt"><h2>Kaydırmayı durduran Instagram videoları</h2>
 <p>Yapay zeka ile gerçekte çekilmesi zor sahneler kuruyoruz: şehre yağan pirinçler, pilav dağına tırmanan minik aşçılar.</p>
-<div class="price"><span class="num">3.000 TL</span><span>video başına</span></div>
+<div class="price"><span class="num">2.000 TL</span><span>video başına</span></div>
 <ul class="list"><li>Ayda en fazla 2 video</li><li>Fikir, senaryo, üretim, kurgu ve müzik</li><li>Instagram Reels için dikey format</li><li>Yayından önce onayınıza sunulur</li></ul>
 <p class="note">Yandaki sahneler fikri anlatan çizimlerdir, teslim edilecek videolar yapay zeka ile üretilir.</p></div>
 <div class="reels">
@@ -120,15 +120,15 @@ nav button:hover{background:#51231b}nav #play{background:var(--butter);color:var
 <div><div><h3>Web sitesi</h3><small>Tek seferlik, hareketli animasyon dahil</small></div><div class="num"><s>15.000</s>8.000 TL</div></div>
 <div><div><h3>Domain ve hosting</h3><small>Yıllık</small></div><div class="num">2.000 TL</div></div>
 <div><div><h3>Meta yönetimi ve Google SEO</h3><small>Aylık, 2 fotoğraf dahil</small></div><div class="num">2.000 TL</div></div>
-<div><div><h3>Yapay zeka videosu</h3><small>Video başına, ayda en fazla 2</small></div><div class="num">3.000 TL</div></div></div>
+<div><div><h3>Yapay zeka videosu</h3><small>Video başına, ayda en fazla 2</small></div><div class="num">2.000 TL</div></div></div>
 <p class="note">Fiyatlara KDV dahil değildir. Meta reklam ücreti sizin tarafınızdan ayrıca ödenir.</p></div>
 <div class="calc"><fieldset><legend>Ayda kaç video istersiniz?</legend>
 <label class="opt"><input type="radio" name="v" id="v0" value="0"><span>Yok</span></label><label class="opt"><input type="radio" name="v" id="v1" value="1"><span>1 video</span></label><label class="opt"><input type="radio" name="v" id="v2" value="2" checked><span>2 video</span></label></fieldset>
-<div aria-live="polite" style="display:grid;gap:18px"><div>Aylık toplam<div class="num" id="ay">8.000 TL</div></div><div>İlk ay toplamı<div class="num" id="ilk">18.000 TL</div><small>Web sitesi, ilk yılın domain ve hosting ücreti ile ilk ayın hizmeti</small></div></div></div>
+<div aria-live="polite" style="display:grid;gap:18px"><div>Aylık toplam<div class="num" id="ay">6.000 TL</div></div><div>İlk ay toplamı<div class="num" id="ilk">16.000 TL</div><small>Web sitesi, ilk yılın domain ve hosting ücreti ile ilk ayın hizmeti</small></div></div></div>
 </div></section>
 
-<section id="basla" class="but"><div class="in"><h2>4 haftada yayındayız</h2>
-<ul class="steps"><li><h3>1. hafta</h3>Domain, hosting ve tasarım taslağı</li><li><h3>2. hafta</h3>Tasarım onayı ve pirinç animasyonu</li><li><h3>3. hafta</h3>Menü girişi ve ilk video</li><li><h3>4. hafta</h3>Test, yayın ve reklamların başlaması</li></ul>
+<section id="basla" class="but"><div class="in"><h2>Siteniz 3 günde yayında</h2>
+<ul class="steps"><li><h3>1. gün</h3>Domain, hosting ve tasarım onayı</li><li><h3>2. gün</h3>Pirinç animasyonu ve menü girişi</li><li><h3>3. gün</h3>Test ve yayın</li><li><h3>Yayından sonra</h3>Videolar, reklamlar ve Google çalışması</li></ul>
 <div class="cols"><div><h3>Sizden istediklerimiz</h3><ul class="list" style="margin-top:12px"><li>Logo ve güncel menü</li><li>Varsa ürün fotoğrafları</li><li>Instagram ve Facebook hesap erişimi</li></ul></div>
 <div><h3>Başlamak için</h3><p style="margin-top:12px">Ayda kaç video istediğinizi söyleyin, gerisini biz planlayalım. Süre, onayınız ve içerikler bize ulaştığında başlar.</p></div></div></div></section>
 
@@ -197,7 +197,7 @@ requestAnimationFrame(frame);
 const rain=()=>$('rain').innerHTML=Array.from({length:46},(_,i)=>`<g class="fall" style="animation-duration:${2.4+R()*2.6}s;animation-delay:-${R()*5}s"><ellipse cx="${(i*61)%270}" cy="${calm?(i*97)%400:0}" rx="${5+i%4}" ry="2.4" fill="#fffaf0" transform="rotate(${50+(i*37)%70} ${(i*61)%270} ${calm?(i*97)%400:0})"/></g>`).join('');rain();
 
 const tl=n=>n.toLocaleString('tr-TR')+' TL';
-document.querySelectorAll('[name=v]').forEach(r=>r.addEventListener('change',()=>{const m=2000+3000*r.value;$('ay').textContent=tl(m);$('ilk').textContent=tl(m+8000+2000)}));
+document.querySelectorAll('[name=v]').forEach(r=>r.addEventListener('change',()=>{const m=2000+2000*r.value;$('ay').textContent=tl(m);$('ilk').textContent=tl(m+8000+2000)}));
 
 let timer=0;
 function where(){const y=innerHeight*.45;cur=Math.max(0,secs.findLastIndex(s=>s.getBoundingClientRect().top<=y));$('pos').textContent=`${cur+1} / ${secs.length}`}
