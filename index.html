@@ -72,7 +72,7 @@ nav button{font:700 15px Figtree,sans-serif;color:inherit;background:none;border
 nav button:hover{background:#51231b}nav #play{background:var(--butter);color:var(--ink)}nav span{font-size:14px;min-width:42px;text-align:center}
 :focus-visible{outline:3px solid var(--butter);outline-offset:2px}
 @media(max-width:760px){.two,.cols{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:1fr 1fr;row-gap:24px}html{scroll-snap-type:none}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important}.steam{opacity:.5}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}html:not(.move) *{animation:none!important}html:not(.move) .steam{opacity:.5}}
 </style></head><body>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -135,7 +135,7 @@ nav button:hover{background:#51231b}nav #play{background:var(--butter);color:var
 <nav aria-label="Sunum"><button id="prev" aria-label="Önceki slayt">↑</button><span id="pos">1 / 6</span><button id="next" aria-label="Sonraki slayt">↓</button><button id="play">Sunumu izle</button></nav>
 
 <script>{
-const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const $=i=>document.getElementById(i);let calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ease=t=>1-(1-t)**3,io=t=>t*t*(3-2*t);
 const R=Math.random,cols=['#fffaf0','#fff1cf','#f7dfa8'];
 // Pirinç motoru: her tanenin üç durağı var (gökyüzü, logo, tabak); p 0-1 arası ilerler
@@ -155,7 +155,7 @@ function rice(cv,lines,n,plate){
     for(let i=0;i<n;i++){const t=pts[Math.floor(R()*pts.length)]||[W/2,H/2],u=R()*2-1,v=Math.sqrt(R());
       g.push({sx:i?R()*W:W/2,sy:-20-R()*H*.5,lx:t[0]+R()*2-1,ly:t[1]+R()*2-1,px:W/2+u*W*.35,py:H*.54-v*Math.sqrt(1-u*u)*H*.17+(1-u*u)*H*.012,a:R()*6.3,b:R()*6.3,r:R()*3.1,d:i?.12+R()*.5:0,e:R(),s:s*(.8+R()*.4),c:cols[i%3],ox:0,oy:0})}
   }
-  function draw(p,time){
+  function draw(p,time,out=0){
     if(!g.length)return;c.setTransform(k,0,0,k,0,0);c.clearRect(0,0,W,H);
     const A=cl(p/.4),B=cl((p-.5)/.32);
     if(plate&&B>0){c.globalAlpha=cl(B*3);for(const[y,rx,ry,f]of[[.565,.45,.036,'#6b0e0b'],[.55,.44,.036,'#fff'],[.545,.35,.024,'#ead9c0']]){c.fillStyle=f;c.beginPath();c.ellipse(W/2,H*y,W*rx,H*ry,0,0,7);c.fill()}c.globalAlpha=1}
@@ -164,11 +164,12 @@ function rice(cv,lines,n,plate){
       let x=o.sx+(o.lx-o.sx)*t,y=o.sy+(o.ly-o.sy)*t,a=o.a+(1-t)*5;
       if(w>0){x=o.lx+(o.px-o.lx)*m+Math.sin(w*3.14)*(o.e-.5)*W*.5;y=o.ly+(o.py-o.ly)*w*w;a+=m*(o.b+4)}
       else if(t===1&&!calm)y+=Math.sin(time/900+o.r*2)*.7;
+      if(out>0){const f=cl((out-o.e*.45)/.55);y+=f*f*H*1.25;a+=f*3}
       const dx=x+o.ox-ptr.x,dy=y+o.oy-ptr.y,D=Math.hypot(dx,dy);if(D<70&&D>0){o.ox+=dx/D*(70-D)*.22;o.oy+=dy/D*(70-D)*.22}o.ox*=.92;o.oy*=.92;
       const cs=Math.cos(a)*k,sn=Math.sin(a)*k;c.setTransform(cs,sn,-sn,cs,(x+o.ox)*k,(y+o.oy)*k);
-      c.fillStyle=o.c;c.beginPath();c.ellipse(0,0,o.s,o.s*.36,0,0,6.3);c.fill();
+      c.globalAlpha=out>0?1-cl((y/H-.54)/.1):1;c.fillStyle=o.c;c.beginPath();c.ellipse(0,0,o.s,o.s*.36,0,0,6.3);c.fill();
     }
-    c.setTransform(k,0,0,k,0,0);
+    c.setTransform(k,0,0,k,0,0);c.globalAlpha=1;
     if(plate&&B>=.95){c.strokeStyle='#fffaf0';c.lineWidth=4;c.lineCap='round';for(let i=0;i<3;i++){const f=calm?.5:((time/2600+i/3)%1);c.globalAlpha=Math.sin(f*3.14)*.6*cl((p-.8)/.08);c.beginPath();for(let j=0;j<=12;j++){const x=W/2+(i-1)*W*.13+Math.sin(j/2.2+f*4)*6,y=H*(.35-f*.06)-j*5;j?c.lineTo(x,y):c.moveTo(x,y)}c.stroke()}c.globalAlpha=1}
   }
   cv.addEventListener('pointermove',e=>{const b=cv.getBoundingClientRect();ptr.x=e.clientX-b.left;ptr.y=e.clientY-b.top});
@@ -180,20 +181,20 @@ const hero=rice($('logo'),(w,h)=>w>h?['Mira Pilav']:['Mira','Pilav'],innerWidth<
 const demo=rice($('demo'),()=>['Mira','Pilav'],850,true);
 document.fonts.load('800 100px "Baloo 2"','Mira Pilav').then(()=>{hero.build();demo.build()}).catch(()=>{});
 
-const secs=[...document.querySelectorAll('section')],vis=new Set;let cur=0,hand=calm,t0=performance.now(),d0=0;
+const secs=[...document.querySelectorAll('section')],vis=new Set;let cur=0,hand=calm,t0=0,d0=0;
 const see=new IntersectionObserver(es=>es.forEach(e=>{e.isIntersecting?vis.add(e.target.id):vis.delete(e.target.id);if(e.target.id==='site'&&!e.isIntersecting)d0=0}),{threshold:.12});
 secs.forEach(s=>see.observe(s));
 if(calm)$('scrub').value=1000;
 $('scrub').addEventListener('input',()=>hand=true);
 function frame(now){
-  if(vis.has('hero'))hero.draw(calm?.45:cl((now-t0)/9000,0,.45),now);
+  if(vis.has('hero')){t0=t0||now;const T=(now-t0)%10500;hero.draw(calm?.45:cl(T/7500,0,.45),now,calm?0:cl((T-8000)/2300))}else t0=0;
   if(vis.has('site')){
     if(!hand){d0=d0||now;$('scrub').value=cl(((now-d0)%15000)/11000)*1000}
     const p=$('scrub').value/1000;demo.draw(p,now);$('menu').style.transform=`translateY(${(1-io(cl((p-.86)/.12)))*100}%)`}
   requestAnimationFrame(frame)}
 requestAnimationFrame(frame);
 
-$('rain').innerHTML=Array.from({length:46},(_,i)=>`<g class="fall" style="animation-duration:${2.4+R()*2.6}s;animation-delay:-${R()*5}s"><ellipse cx="${(i*61)%270}" cy="${calm?(i*97)%400:0}" rx="${5+i%4}" ry="2.4" fill="#fffaf0" transform="rotate(${50+(i*37)%70} ${(i*61)%270} ${calm?(i*97)%400:0})"/></g>`).join('');
+const rain=()=>$('rain').innerHTML=Array.from({length:46},(_,i)=>`<g class="fall" style="animation-duration:${2.4+R()*2.6}s;animation-delay:-${R()*5}s"><ellipse cx="${(i*61)%270}" cy="${calm?(i*97)%400:0}" rx="${5+i%4}" ry="2.4" fill="#fffaf0" transform="rotate(${50+(i*37)%70} ${(i*61)%270} ${calm?(i*97)%400:0})"/></g>`).join('');rain();
 
 const tl=n=>n.toLocaleString('tr-TR')+' TL';
 document.querySelectorAll('[name=v]').forEach(r=>r.addEventListener('change',()=>{const m=2000+3000*r.value;$('ay').textContent=tl(m);$('ilk').textContent=tl(m+8000+2000)}));
@@ -205,7 +206,7 @@ function step(d){const b=secs[cur].getBoundingClientRect(),left=d>0?b.bottom-inn
 function stop(){clearInterval(timer);timer=0;$('play').textContent='Sunumu izle'}
 addEventListener('scroll',where,{passive:true});where();
 $('prev').onclick=()=>{stop();step(-1)};$('next').onclick=()=>{stop();step(1)};
-$('play').onclick=()=>{if(timer)return stop();$('play').textContent='Durdur';hand=calm;const end=()=>scrollY+innerHeight>=document.documentElement.scrollHeight-60;if(end())go(0);else step(1);timer=setInterval(()=>{if(end())return stop();step(1)},innerWidth<760?8000:13000)};
+$('play').onclick=()=>{if(timer)return stop();if(calm){calm=false;document.documentElement.classList.add('move');rain()}$('play').textContent='Durdur';hand=calm;const end=()=>scrollY+innerHeight>=document.documentElement.scrollHeight-60;if(end())go(0);else step(1);timer=setInterval(()=>{if(end())return stop();step(1)},innerWidth<760?8000:13000)};
 for(const e of['wheel','touchmove'])addEventListener(e,()=>timer&&stop(),{passive:true});
 addEventListener('keydown',e=>{if(e.target.matches('input'))return;const d={ArrowDown:1,ArrowRight:1,PageDown:1,ArrowUp:-1,ArrowLeft:-1,PageUp:-1}[e.key];if(d){e.preventDefault();stop();step(d)}});
 }</script></body></html>
